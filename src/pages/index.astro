@@ -35,7 +35,7 @@ import Layout from '../layouts/Layout.astro';
     <h1>Hos Ricco’s har vi kaffe med karakter</h1>
     <p>Udforsk vores univers af smag, og nyd en god kop kaffe i rolige omgivelser med plads til både fordybelse og hyggelige stunder.</p>
     <a href="#" class="btn">
-  <img src="/kaffeBoenneFavicon.svg" alt="" class="btn-icon">
+  <img src="/src/assets/knapKB.svg" alt="" class="btn-icon">
   SE LOKATIONER
 </a>
   </div>
@@ -48,6 +48,7 @@ import Layout from '../layouts/Layout.astro';
 		<h1>Vores egen kaffe</h1>
 		<h4 class="h4Grøn">HVILKEN TYPE ER DU?</h4>
 		<p>Prøv at vælge din kaffe ud fra hvilken karakter der passer bedst til dig. Hver kaffe har sin egen personlighed og smagsoplevelse -  find din favorit, og lad din kaffe afspejle lidt af, hvem du er.</p>
+	<p>Klik på en karakter, og lær dem bedre at kende </p>
 	</div>
 	<!-- De 4 kaffekarakterer ved siden af hinanden -->
   <div class="kaffe-grid">
@@ -71,31 +72,315 @@ import Layout from '../layouts/Layout.astro';
       <img src="/src/assets/blackDeath.png" alt="Black Death kaffe karakter">
     </div>
   </div>
+</section>
+<section class="hverdagen">
+  <h2>Lidt fra hverdagen</h2>
+  
+  <div class="hverdagen-grid">
+    <div class="hverdagen-kort riccosKT">
+      <img src="/src/assets/dybboelsbro.png" alt="Billede taget inde fra Ricco's i Kaktus Towers på Dybbølsbro">
+      <h4>RICCO'S I KAKTUS TOWERS</h4>
+      <p>Perfekt til eksamensperioden, med masser af plads og ro til oplæsning.</p>
+    </div>
 
-  <!-- Knappen i bunden -->
-  <div>
-        <a href="#" class="btn">
-  <img src="/kaffeBoenneFavicon.svg" alt="" class="btn-icon">
-LÆS OM VORES KAFFE</a>
+    <div class="hverdagen-kort faellesskab">
+      <img src="/src/assets/faellesskab.png" alt="Billede af unge mennesker der sidder rundt om et bord og spiller kort">
+      <h4>FÆLLESSKAB</h4>
+      <p>Mødestedet for jer der har brug en pause i en travl hverdag.</p>
+    </div>
+
+    <div class="hverdagen-kort egneboenner">
+      <img src="/src/assets/wMbD-boenner.png" alt="Billede Ricco's egne kaffebønner White Magic og Black Death">
+      <h4>VORES EGNE BØNNER</h4>
+      <p>Kunne du tænke dig at få en Ricco’s oplevelse derhjemme, så kan du købe vores bønner.</p>
+    </div>
+
+    <div class="hverdagen-kort bmoer">
+      <img src="/src/assets/bmoer.png" alt="Billede af friske boller med ost fra Ricco's på Stefansgade">
+      <h4>FRISKE BMO'ER</h4>
+      <p>Kom forbi Ricco’s på Stefansgade og smag de friskbagte boller.</p>
+    </div>
+  </div>
+</section>
+<section class="sluseholmen">
+  <div class="sluseholmen-image">
+    <img src="/src/assets/sluseholmenEvent.png" alt="Gæster hygger sig hos Ricco's på Sluseholmen">
+  </div>
+  <div class="sluseholmen-event">
+    <h1>Ricco’s PÅ SLUSEHOLMEN</h1>
+    <p>Hos os sker der altid noget hyggeligt. Vi afholder løbende events, hvor kaffe, godt humør og hyggeligt fællesskab er i centrum. Vi glæder os til at se dig!</p>
+    <a href="#" class="btn">
+      <img src="/src/assets/knapKB.svg" alt="" class="btn-icon">
+      SE EVENTS PÅ INSTAGRAM
+    </a>
+  </div>
+</section>		
+<section class="app-sektion">
+  <div class="app-info">
+    <h1>Optjen gratis kaffe!</h1>
+    <h4>HENT DIT STEMPELKORT I APPEN</h4>
+    <p>Er du typen der elsker at købe kaffe on the go? Så er Ricco’s app lige noget for dig! <br><br>Når du downloader appen kan du oprette din helt egen profil, hvilket giver dig adgang til at bestille drikkevarer når du er på vej hen til Ricco’s (så slipper du for køen!) og samle stempler. Når du har 10 stempler, så får du en gratis drikkevare! <br><br>Stemplerne kan både indsamles ved køb gennem app og ved scanning af klubkort i Ricco’s cafeer.</p>
+    
+    <div class="app-knapper">
+      <a href="#" class="btn">
+        <img src="/src/assets/knapKB.svg" alt="" class="btn-icon">
+        HENT I APP STORE
+      </a>
+      <a href="#" class="btn">
+        <img src="/src/assets/knapKB.svg" alt="" class="btn-icon">
+        HENT I GOOGLE PLAY
+      </a>
+    </div>
   </div>
 
-</section>
-		
-		
-		<footer></footer>
+  <div class="app-billede">
+    <img src="/src/assets/app-img.png" alt="Ricco's app stempelkort på mobilskærm">
+  </div>
+</section>	
+	<footer></footer>
 	</body>
 </html>
 
 <Layout>
 </Layout>
 
+
 <style>
-/* Grid til de 4 kaffekarakterer */
-/* .kaffe-grid {
+
+.btn, button {
+  font-size: 14px;
+}
+
+/* App-sektionens overordnede boks */
+/* Gør at h4 i app-sektionen får den grønne farve */
+.app-info h4 {
+  color: var(--green-500);
+  letter-spacing: 1px;
+}
+
+/* Sætter præcis 20px mellem de to knapper */
+.app-knapper {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+.app-sektion {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); 
-  margin-top: 28px;
-} */
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--seashell-300);
+  margin: 160px 100px;
+  padding: 68px 68px 0 68px; /* 0 i bunden, så billedet kan røre bunden */
+  border-radius: 4px;
+  gap: 60px;
+  overflow: hidden; /* Sørger for at billedet følger boksens afrundede hjørner */
+}
+
+/* Venstre side: Tekstindhold */
+.app-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 68px; /* Flytter den manglende bund-padding over på teksten */
+  align-self: center; /* Centrerer teksten vertikalt i boksen */
+}
+
+/* Højre side: App-billede / mockup */
+.app-billede {
+  display: flex;
+  justify-content: center;
+  align-self: end; /* Skubber telefonen helt ned til bunden */
+}
+
+.app-billede img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block; /* Fjerner det lille usynlige mellemrum under billeder */
+}
+
+/* --- RESPONSIVT DESIGN TIL TABLET OG MOBIL --- */
+@media (max-width: 900px) {
+  .app-sektion {
+    grid-template-columns: 1fr; /* 1 kolonne på små skærme */
+    margin: 60px 20px;
+    padding: 30px 20px 0 20px; /* 0 i bunden, så telefonen kan røre bunden af kassen */
+    gap: 32px;
+  }
+
+  .app-info {
+    padding-bottom: 0;
+  }
+
+  /* Sørg for at billedet ligger EFTER teksten og knapperne, 
+     og er centreret nederst i boksen */
+  .app-billede {
+    order: unset; /* Sørger for den følger HTML-rækkefølgen (ligger nederst) */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .app-billede img {
+    width: 100%;
+    max-width: 280px; /* Tilpasser telefonens størrelse til mobilskærme */
+    height: auto;
+    display: block;
+  }
+}
+
+
+/* SLUSEHOLMEN EVENT */
+.sluseholmen {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Deler sektionen i to lige store kolonner */
+  min-height: 80vh; /* Giver sektionen en god højde */
+  align-items: center; /* Centrerer indholdet vertikalt */
+  position: relative;
+  overflow: hidden; /* Skjuler evt. dekorationer der stikker ud over kanten */
+}
+
+/* Venstre side: Billedet */
+.sluseholmen-image {
+  height: 100%;
+  order: -1; /* Sørger for at billedet ligger i venstre side, selvom teksten står først i HTML'en */
+}
+
+.sluseholmen-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Højre side: Tekst og knap */
+.sluseholmen-event {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 80px 100px;
+  gap: 28px;
+  max-width: 750px;
+}
+
+/* Responsivt design til mobil */
+@media (max-width: 900px) {
+  .sluseholmen {
+    grid-template-columns: 1fr; /* Lægger tekst og billede under hinanden på små skærme */
+  }
+
+  .sluseholmen-event {
+    padding: 20px;
+    padding-bottom: 68px;
+  }
+
+  .sluseholmen-image {
+    padding: 0;
+    order: -1; /* Holder billedet øverst over teksten */
+  }
+}
+
+/* LIDT FRA HVERDAGEN SEKTION */
+.hverdagen {
+  margin: 160px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Desktop: 4 kolonner ved siden af hinanden */
+.hverdagen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.hverdagen-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Billeder: Standard 1:1 (240x240) og første billede 3:4 (240x320) */
+.hverdagen-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.riccosKT img {
+  aspect-ratio: 3 / 4;
+}
+
+/* Typografi i kortene */
+.hverdagen-grid h4 {
+  margin-top: 4px;
+}
+
+/* Tablet: 2x2 grid */
+@media (max-width: 1100px) {
+  .hverdagen-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobil: Zig-zag mønster (skiftevis venstre og højre) */
+@media (max-width: 600px) {
+  .hverdagen {
+    margin: 60px 20px;
+  }
+
+  .hverdagen-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .hverdagen-grid > div {
+    width: 75%;
+    align-self: flex-start;
+  }
+
+  .hverdagen-grid > div:nth-child(even) {
+    align-self: flex-end;
+  }
+
+  .hverdagen-grid img {
+    max-width: 100%;
+  }
+}
+
+.kaffe-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer; /* Gør det tydeligt at man kan klikke/interagere med dem */
+}
+
+.kaffe-item h4 {
+  transition: color 0.3s ease;
+}
+
+.kaffe-item img {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  object-fit: contain;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* HOVER-EFFEKT: Når musen køres over .kaffe-item */
+.kaffe-item:hover h4 {
+  color: var(--orange-500);
+}
+
+.kaffe-item:hover img {
+  filter: drop-shadow(0px 8px 12px var(--orange-500));
+  transform: translateY(-4px); /* Valgfrit: løfter figuren en lille smule */
+}
  
 .kaffe-grid {
   display: grid;
@@ -114,7 +399,7 @@ LÆS OM VORES KAFFE</a>
 
 .kaffe-item img {
   width: 100%;
-  max-width: 140px; /* Styrer størrelsen på billederne */
+  max-width: 140px;
   height: auto;
   object-fit: contain;
 }
@@ -140,6 +425,17 @@ LÆS OM VORES KAFFE</a>
 .h4Grøn {
 	color: var(--green-500);
 }
+
+@media (min-width: 1200px) {
+  .kaffe-item img {
+    max-width: 210px; /* Sæt den størrelse der passer bedst i dit design */
+  }
+  
+  .kaffe-grid {
+    gap: 60px; /* Gør evt. mellemrummet mellem dem lidt større, når billederne vokser */
+  }
+}
+
 /* Responsivt til mindre skærme */
 @media (max-width: 1100px) {
   .kaffe-grid {
