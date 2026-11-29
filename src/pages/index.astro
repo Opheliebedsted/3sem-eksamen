@@ -44,6 +44,7 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </section>
 <section class="voresKaffe">
+	<img src="/src/assets/kaffeBoenne.svg" alt="" class="bg-boenne boenne-1">
 	<div class="voresKaffeTekst">
 		<h1>Vores egen kaffe</h1>
 		<h4 class="h4Grøn">HVILKEN TYPE ER DU?</h4>
@@ -103,6 +104,7 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </section>
 <section class="sluseholmen">
+	<img src="/src/assets/kaffeBoenne.svg" alt="" class="bg-boenne boenne-2">
   <div class="sluseholmen-image">
     <img src="/src/assets/sluseholmenEvent.png" alt="Gæster hygger sig hos Ricco's på Sluseholmen">
   </div>
@@ -116,6 +118,7 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </section>		
 <section class="app-sektion">
+
   <div class="app-info">
     <h1>Optjen gratis kaffe!</h1>
     <h4>HENT DIT STEMPELKORT I APPEN</h4>
@@ -136,8 +139,43 @@ import Layout from '../layouts/Layout.astro';
   <div class="app-billede">
     <img src="/src/assets/app-img.png" alt="Ricco's app stempelkort på mobilskærm">
   </div>
+  	<img src="/src/assets/kaffeBoenne.svg" alt="" class="bg-boenne boenne-3">
+	<img src="/src/assets/kaffeBoenne.svg" alt="" class="bg-boenne boenne-4">
 </section>	
-	<footer></footer>
+	<footer class="footer">
+  <div class="footer-content">
+    <!-- Venstre kolonne: Logo og copyright -->
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <img src="/src/assets/footer-logo.svg" alt="Riccos Kaffe">
+      </a>
+      <p class="copyright">&copy; 2026 Ricoo's. Alle rettigheder forbeholdes.</p>
+    </div>
+
+    <!-- Mellemste kolonne: Kontakt -->
+    <div class="footer-colonne">
+      <h4>KONTAKT</h4>
+      <a href="mailto:info@riccos.dk">info@riccos.dk</a>
+      <a href="#">Job</a>
+      <a href="#">Smiley-rapporter</a>
+    </div>
+
+    <!-- Højre kolonne: Følg os (Sociale medier) -->
+    <div class="footer-colonne">
+      <h4>FØLG OS</h4>
+      <div class="social-ikoner">
+        <a href="#" aria-label="Instagram">
+          <!-- Instagram SVG/Ikon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <!-- Facebook SVG/Ikon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
 	</body>
 </html>
 
@@ -146,6 +184,191 @@ import Layout from '../layouts/Layout.astro';
 
 
 <style>
+
+/* FOOTER DESIGN */
+.footer {
+  background-color: var(--coffeebean-500);
+  color: var(--seashell-500);
+  padding: 80px 100px;
+}
+.footer-content h4{
+	color: var(--orange-500);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+/* Venstre side (Logo og copyright) */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.footer-logo img {
+  width: 220px;
+  height: auto;
+  display: block;
+}
+
+.copyright {
+  color: var(--seashell-500);
+  opacity: 0.5;
+}
+
+/* Kolonner for Kontakt og Følg os */
+.footer-colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-colonne h3 {
+  color: var(--orange-500);
+}
+
+.footer-colonne a {
+  color: var(--seashell-500);
+  text-decoration: none;
+}
+
+.footer-colonne a:hover {
+  color: var(--orange-500);
+}
+
+/* Sociale ikoner */
+.social-ikoner {
+  display: flex;
+  gap: 16px;
+}
+
+.social-ikoner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--seashell-500);
+}
+
+/* --- RESPONSIVT DESIGN TIL MOBIL --- */
+@media (max-width: 900px) {
+  .footer {
+    padding: 60px 24px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 48px;
+  }
+
+  .footer-brand {
+    align-items: center;
+    gap: 24px;
+  }
+
+  .footer-colonne {
+    align-items: center;
+  }
+
+  .social-ikoner {
+    justify-content: center;
+  }
+}
+
+
+/* 4. Bønne i bunden af App-sektionen (mellem app og footer) */
+.boenne-4 {
+  bottom: -200px; /* Skubber bønnen ned i mellemrummet mod footeren */
+  left: 90px;     /* Placerer den til venstre under boksen */
+  width: 280px;
+  transform: rotate(-25deg); /* Roterer bønnen så kurven peger op mod app-boksen */
+}
+
+html, body {
+  overflow-x: hidden;
+}
+/* Fælles regler for alle baggrundsbønner */
+.bg-boenne {
+  position: absolute;
+  z-index: -1; /* Lægger bønnen BAG indholdet og boksene */
+  pointer-events: none; /* Gør at man ikke kan komme til at markere eller klikke på bønnen */
+  width: 280px; /* Juster størrelsen så den passer til dit design */
+  height: auto;
+}
+
+/* 1. Bønne øverst til venstre bag "Vores egen kaffe" */
+.voresKaffe {
+  position: relative;
+}
+
+.boenne-1 {
+  top: -170px;
+  left: -15px;
+  transform: rotate(45deg);
+}
+
+
+/* 2. Bønne ude i højre side over Sluseholmen */
+.sluseholmen {
+  position: relative;
+  /* Fjern overflow: hidden herfra, hvis bønnen skal stikke op over sektionen */
+}
+
+.boenne-2 {
+  top: -120px;
+  right: -90px;
+  width: 320px;
+  transform: rotate(35deg);
+}
+
+/* 3. Bønne bag toppen af App-sektionen */
+.app-sektion {
+  position: relative;
+  /* Brug overflow: visible i stedet for hidden, så bønnen må stikke op over kanten */
+  overflow: visible; 
+}
+
+.boenne-3 {
+  top: -180px;
+  right: 190px;
+  transform: rotate(55deg);
+}
+
+/* Skjul eller formindsk dem på mobil, så de ikke skaber vandret scroll */
+@media (max-width: 900px) {
+  .bg-boenne {
+    width: 160px;
+  }
+  
+  .boenne-1 {
+    top: -90px;
+    left: 190px;
+  }
+
+  .boenne-2 {
+    top: -250px;
+    right: 300px;
+	transform: rotate(45deg);
+  }
+
+  .boenne-3 {
+    top: -90px;
+    right: -30px;
+  }
+
+  .boenne-4 {
+    bottom: -100px;
+	left: 30px;
+  }
+}
+
 
 .btn, button {
   font-size: 14px;
@@ -165,6 +388,7 @@ import Layout from '../layouts/Layout.astro';
   margin-top: 10px;
 }
 .app-sektion {
+	overflow: visible;
   display: grid;
   grid-template-columns: 1fr 1fr;
   background-color: var(--seashell-300);
@@ -172,7 +396,7 @@ import Layout from '../layouts/Layout.astro';
   padding: 68px 68px 0 68px; /* 0 i bunden, så billedet kan røre bunden */
   border-radius: 4px;
   gap: 60px;
-  overflow: hidden; /* Sørger for at billedet følger boksens afrundede hjørner */
+  
 }
 
 /* Venstre side: Tekstindhold */
@@ -232,12 +456,13 @@ import Layout from '../layouts/Layout.astro';
 
 /* SLUSEHOLMEN EVENT */
 .sluseholmen {
+	  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr; /* Deler sektionen i to lige store kolonner */
   min-height: 80vh; /* Giver sektionen en god højde */
   align-items: center; /* Centrerer indholdet vertikalt */
   position: relative;
-  overflow: hidden; /* Skjuler evt. dekorationer der stikker ud over kanten */
+    overflow: visible; /* VIGTIGT: Gør at bønnen ikke bliver klippet af i toppen */
 }
 
 /* Venstre side: Billedet */
@@ -271,7 +496,6 @@ import Layout from '../layouts/Layout.astro';
 
   .sluseholmen-event {
     padding: 20px;
-    padding-bottom: 68px;
   }
 
   .sluseholmen-image {
@@ -458,7 +682,7 @@ import Layout from '../layouts/Layout.astro';
   align-items: center;
   gap: 10px;
   border-radius: 4px;
-  padding: 0.85rem 1.75rem;
+  padding: 0.7rem;
   border: 2px solid var(--orange-500);
   background-color: #D8AD96; 
   color: var(--orange-500); 
