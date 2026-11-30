@@ -31,6 +31,14 @@ import Layout from '../layouts/Layout.astro';
   </nav>
 </header>
 <section class="hero">
+	<div class="hero-image">
+    <img src="/src/assets/desktop-hero.png" alt="Billede af en kaffekop og Ricco's egen kaffe"> 
+	</div>
+	<div class="hero-mobile">
+	<img class="hero1-mobile" src="/src/assets/hero1-mobile.png" alt="Billede af en kaffekop">
+	<img class="hero2-mobile" src="/src/assets/hero2-mobile.png" alt="Billede af Ricco's egen kaffe">
+	</div>
+
   <div class="hero-content">
     <h1>Hos Ricco’s har vi kaffe med karakter</h1>
     <p>Udforsk vores univers af smag, og nyd en god kop kaffe i rolige omgivelser med plads til både fordybelse og hyggelige stunder.</p>
@@ -38,9 +46,6 @@ import Layout from '../layouts/Layout.astro';
   <img src="/src/assets/knapKB.svg" alt="" class="btn-icon">
   SE LOKATIONER
 </a>
-  </div>
-  <div class="hero-image">
-    <img src="/src/assets/heroRiccos.png" alt="Billede af en barista hos Ricco's der brygger kaffe">
   </div>
 </section>
 <section class="voresKaffe">
@@ -75,7 +80,7 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </section>
 <section class="hverdagen">
-  <h2>Lidt fra hverdagen</h2>
+  <h1>Lidt fra hverdagen</h1>
   
   <div class="hverdagen-grid">
     <div class="hverdagen-kort riccosKT">
@@ -309,8 +314,8 @@ html, body {
 }
 
 .boenne-1 {
-  top: -170px;
-  left: -15px;
+  top: -130px;
+  left: -50px;
   transform: rotate(45deg);
 }
 
@@ -711,51 +716,86 @@ html, body {
   display: inline-block;
 }
 
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* Deler sektionen i to lige store kolonner */
-  min-height: 80vh; /* Giver sektionen en god højde */
-  align-items: center; /* Centrerer indholdet vertikalt */
-  position: relative;
-  overflow: hidden; /* Skjuler evt. dekorationer der stikker ud over kanten */
-}
-
-/* Venstre side: Tekst og knap */
-.hero-content {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start; 
-  padding: 80px 100px;
-  gap: 28px;
-  max-width: 750px;
-}
-
-/* Højre side: Billedet */
-.hero-image {
-  height: 100%;
+ .hero {
+  position: relative; /* Gør at vi kan placere teksten absolut ovenpå */
+  width: 100%;
 }
 
 .hero-image img {
   width: 100%;
-  height: 100%;
+  height: 90vh;      
   object-fit: cover; 
   display: block;
 }
 
-/* Responsivt design til mobil */
+.hero-content {
+  position: absolute;
+  bottom: 12%; /* Justerer hvor langt nede på billedet teksten sidder */
+  left: 100px; /* Flugter med din margen på resten af siden */
+  max-width: 480px; /* Begrænser bredden så teksten ikke går ind over kaffekoppen */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  z-index: 2;
+}
+
+@media (min-width: 901px) {
+  .hero-mobile img {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr; /* Lægger tekst og billede under hinanden på små skærme */
-  }
-  
-  .hero-content {
-    padding: 20px;
-	padding-bottom: 68px;
-  }
-  
   .hero-image {
-    padding: 0;
-    order: -1; /* Flytter billedet op over teksten */
+    display: none;
+  }
+
+  .hero-mobile {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 50vh;
+    overflow: hidden;
+  }
+
+  .hero-mobile img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: fadeCarousel 60s infinite;
+  }
+
+  .hero-mobile img:nth-child(2) {
+    animation-delay: 30s;
+  }
+
+  @keyframes fadeCarousel {
+    0% {
+      opacity: 0;
+    }
+    0.8% {
+      opacity: 1; /* Fader ind på under 0,5 sekund */
+    }
+    49.2% {
+      opacity: 1; /* Billedet står stabilt i næsten hele perioden */
+    }
+    50% {
+      opacity: 0; /* Fader hurtigt ud på et halvt sekund ved 30-sekunders mærket */
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .hero-content {
+    position: static;
+    max-width: 100%;
+    padding: 32px 20px 60px 20px;
   }
 }
 
